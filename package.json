@@ -35,7 +35,7 @@
     "web-vitals": "^4.2.4"
   },
   "scripts": {
-    "predeploy": "npm run build:prod && npm run prerender",
+    "predeploy": "npm run build:prod && npm run ssg",
     "deploy": "gh-pages -d build",
     "start": "npm run generate-posts-list && react-scripts start",
     "start:local": "npm run generate-posts-list && PUBLIC_URL='' react-scripts start",
@@ -44,9 +44,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "generate-posts-list": "node scripts/generate-posts-list.js",
-    "prerender": "node scripts/prerender.js",
-    "test:scripts": "node --test scripts/*.test.js",
-    "build:prerender": "npm run build && npm run prerender"
+    "ssg": "node scripts/generate-static-pages.mjs",
+    "test:scripts": "node --test scripts/*.test.js scripts/ssg/*.test.mjs"
   },
   "eslintConfig": {
     "extends": [
